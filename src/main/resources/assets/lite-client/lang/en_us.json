@@ -1,0 +1,23 @@
+{
+	"modmenu.descriptionTranslation.lite-client": "Client-side render reductions: lighter particles, shorter entity render distance, less fog and one boost key.",
+	"key.category.lite-client.main": "Lite Client",
+	"key.lite-client.open_config": "Open Lite Client settings",
+	"key.lite-client.toggle_boost": "Toggle Boost mode",
+	"lite-client.screen.title": "Lite Client",
+	"lite-client.screen.boost_active": "Boost is on. Press F8 to go back to your saved values.",
+	"lite-client.option.particles": "Particle amount: %s%%",
+	"lite-client.option.weather": "Skip rain and snow particles",
+	"lite-client.option.mob_distance": "Hide mobs beyond: %s",
+	"lite-client.option.mob_distance_off": "Hide mobs beyond: off",
+	"lite-client.option.small_distance": "Skip small entities beyond: %s",
+	"lite-client.option.small_distance_off": "Skip small entities beyond: off",
+	"lite-client.option.reduce_fog": "Reduce fog",
+	"lite-client.option.reduce_clouds": "Reduce clouds",
+	"lite-client.option.boost": "Boost mode (F8)",
+	"lite-client.option.hud": "Show FPS and hidden count",
+	"lite-client.option.done": "Done",
+	"lite-client.message.boost_on": "Boost on",
+	"lite-client.message.boost_off": "Boost off",
+	"lite-client.hud.fps": "%s fps",
+	"lite-client.hud.hidden": "%s hidden"
+}

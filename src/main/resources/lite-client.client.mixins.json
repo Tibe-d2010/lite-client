@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "dev.tibe.liteclient.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CloudRendererMixin",
+		"EntityRenderDispatcherMixin",
+		"FogRendererMixin",
+		"ParticleEngineMixin",
+		"WeatherEffectRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "lite-client",
+	"version": "${version}",
+	"name": "Lite Client",
+	"description": "Client-side render reductions: lighter particles, shorter entity render distance, less fog and one boost key. Stacks on top of Sodium.",
+	"authors": [
+		"Tibe"
+	],
+	"contact": {
+		"homepage": "https://github.com/Tibe-d2010/lite-client",
+		"sources": "https://github.com/Tibe-d2010/lite-client"
+	},
+	"license": "MIT",
+	"icon": "assets/lite-client/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.tibe.liteclient.LiteClient"
+		],
+		"modmenu": [
+			"dev.tibe.liteclient.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "lite-client.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
