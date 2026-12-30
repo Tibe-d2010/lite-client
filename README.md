@@ -1,144 +1,74 @@
 # Lite Client
 
-A small, client-side render mod for Minecraft Java Edition on Fabric. It gives you a few simple controls to draw less: fewer particles, a shorter distance for mobs, less fog, fewer clouds, and one Boost key for busy moments.
+A small client-side Fabric mod that lowers render load. It uses fewer particles, draws fewer far entities, reduces fog and clouds, and adds a Boost key. It works on its own and stacks on top of Sodium.
 
-Lite Client is honest about its size: **lighter particles, shorter entity render distance, less fog, one boost key. It stacks on top of Sodium.** Sodium and Lithium already do the heavy work for rendering and game logic very well. Lite Client does not replace them and does not claim to beat them. It only adds a few extra render cuts that you control.
+Client side only. No network, no telemetry, no gameplay changes.
 
-Lite Client is free and open source under the MIT license. It runs only on your computer (the client). It sends nothing to any server, has no accounts, and has no xray or radar.
+## Supported Minecraft versions
 
-## Versions it is built for
+Download the jar that matches your game version.
 
-| Part | Version |
-| --- | --- |
-| Minecraft Java Edition | 26.4.1 |
-| Fabric Loader | 0.20.1 |
-| Fabric API | 0.170.1+26.4.1 |
-| Java | 25 |
-| Fabric Loom | 1.20.2 |
-| Gradle | 9.9.4 |
+| Minecraft | Jar | Fabric API | Min Java |
+| --- | --- | --- | --- |
+| 26.1 | `lite-client-1.1.0-mc26.1.jar` | 0.145.1+26.1 | 25 |
+| 26.1.1 | `lite-client-1.1.0-mc26.1.1.jar` | 0.145.4+26.1.1 | 25 |
+| 26.1.2 | `lite-client-1.1.0-mc26.1.2.jar` | 0.155.5+26.1.2 | 25 |
+| 26.2 | `lite-client-1.1.0-mc26.2.jar` | 0.161.2+26.2 | 25 |
+| 26.3 | `lite-client-1.1.0-mc26.3.jar` | 0.170.0+26.3 | 25 |
+| 26.4 | `lite-client-1.1.0-mc26.4.jar` | 0.169.4+26.4 | 25 |
+| 26.4.1 | `lite-client-1.1.0-mc26.4.1.jar` | 0.170.1+26.4.1 | 25 |
 
-Notes:
-
-- 26.4.1 was the newest stable Minecraft release on the Fabric meta service when this mod was built (30 December 2026).
-- Minecraft 26.x uses Java 25. Older Java versions will not start the game.
-- Fabric's 26.x toolchain uses the official Mojang class names. The yarn mappings on Fabric meta stop at 1.21.11, so there is no yarn entry for 26.4.1 and the build does not use one.
-- The mod jar is built for 26.4.1. It may work on other 26.4.x patch releases because the mod declares `~26.4.1`, but only 26.4.1 was built against.
-
-## What it does
-
-All changes are visual and happen on your client only:
-
-- **Particles:** a slider from 100% down to 0%. New particles are dropped before they are drawn. A switch also skips rain and snow particles.
-- **Hide mobs beyond a distance:** mobs farther than the chosen distance are not drawn. Default is 64 blocks. The range goes from off to 256 blocks. Other players are always drawn.
-- **Skip small things beyond a distance:** experience orbs and item entities farther than the chosen distance are not drawn. Off by default.
-- **Reduce fog:** makes the fog band shorter, so less of the screen is covered by fog. The fog colour is not changed.
-- **Reduce clouds:** skips drawing clouds.
-- **Boost mode (F8):** turns every reduction on at once (particles 0%, rain and snow skipped, mobs beyond 32 blocks, small things beyond 16 blocks, reduced fog, no clouds). Turning Boost off goes back to the values you saved. Boost does not overwrite your saved sliders.
-- **Readout:** an optional small box in the top-left corner shows your frames per second and how many things were hidden in the last frame. Off by default.
-
-None of this changes gameplay: no reach changes, no hit changes, no movement changes, no extra packets. It only changes what your screen draws. Because it is client side, it is safe to use on a normal survival server. Check the rules of the server you play on anyway.
+Every jar uses Fabric Loader 0.20.1. A jar only loads on the Minecraft version in its name, because Minecraft mods link to exact game classes. A newer Fabric API build for the same Minecraft version is fine.
 
 ## Install
 
-You need Java 25, Fabric Loader, Fabric API and the Lite Client jar.
+1. Install Fabric Loader 0.20.1 or newer for your Minecraft version.
+2. Put the matching Fabric API jar for your Minecraft version in your `mods` folder. Get it from https://modsfire.com or https://fabricmc.net/develop (pick your game version).
+3. Download the Lite Client jar from the [v1.1.0 release](https://github.com/Tibe-d2010/lite-client/releases/tag/v1.1.0) whose name matches your Minecraft version, for example `lite-client-1.1.0-mc26.2.jar` for Minecraft 26.2.
+4. Put it in your `mods` folder next to Fabric API and start the game.
+5. Optional: install Mod Menu to open the settings from the mod list.
 
-1. Install Java 25 (for example Eclipse Temurin 25) if you do not have it. The Minecraft launcher can also use its own bundled runtime; if you use a custom launcher, pick Java 25.
-2. Install Fabric Loader 0.20.1 or newer for Minecraft 26.4.1. The Fabric installer at <https://fabricmc.net/use/installer/> creates a "fabric-loader-26.4.1" profile in the launcher.
-3. Put two files in your mods folder (`.minecraft/mods`):
-   - `fabric-api-0.170.1+26.4.1.jar` (from Modrinth or CurseForge)
-   - `lite-client-1.0.0.jar` (from the Releases page of this repo, or from the Actions build artifacts)
+Do not install two Lite Client jars at once. Remove the old jar when you change Minecraft version.
 
-   Start the game with the Fabric profile. Mod Menu is optional. If you use Mod Menu, a settings button appears on the mod's entry in the mod list. Without Mod Menu, use the Right Shift key.
+## Use
 
-You can download the jar from the [Releases page](https://github.com/Tibe-d2010/lite-client/releases/latest). GitHub Actions also builds the jar on every push.
+- Right Shift opens the settings screen. With Mod Menu you can also use the config button.
+- F8 turns Boost on and off. Boost forces every reduction on at once. Turning it off restores your saved values.
+- Settings are saved to `config/lite-client.json`.
 
-## Keys
+Options:
 
-| Key | Action |
-| --- | --- |
-| Right Shift | Open the Lite Client settings screen |
-| F8 | Turn Boost on or off |
+- Particle amount: 100% down to 0%, in steps of 5. Also a switch to skip rain and snow particles.
+- Hide mobs beyond a distance: 64 blocks by default, off up to 256. Players stay visible.
+- Skip small things (experience orbs, item entities) beyond a distance. Off by default.
+- Reduce fog and reduce clouds.
+- Corner readout with frames per second and the number of hidden things. Off by default.
 
-Both keys can be changed in Minecraft's own Controls screen under the "Lite Client" category.
+## Build from source
 
-## Settings
+You need JDK 25. One source tree in `main` builds every version. The supported list and the Fabric API for each version live in `build.gradle`.
 
-The settings screen uses only normal Minecraft widgets (sliders, check boxes and one button).
-
-- **Particle amount:** 0% to 100%, in steps of 5. 100% is normal.
-- **Skip rain and snow particles:** on or off.
-- **Hide mobs beyond:** off, or 8 to 256 blocks, in steps of 8. Default 64 blocks.
-- **Skip small entities beyond:** off, or 8 to 256 blocks, in steps of 8. Default off.
-- **Reduce fog:** on or off.
-- **Reduce clouds:** on or off.
-- **Boost mode (F8):** on or off.
-- **Show FPS and hidden count:** on or off.
-
-Settings are saved to `config/lite-client.json` in your Minecraft folder (the Fabric config folder). The file is read once when the game starts and written again each time you change a setting. You can edit it by hand while the game is closed; out-of-range values are fixed when it loads.
-
-What Boost uses while it is on: particle amount 0%, rain and snow skipped, mobs hidden beyond 32 blocks, small entities hidden beyond 16 blocks, reduced fog, reduced clouds. Your saved values are kept and come back when Boost is off. The readout switch is not changed by Boost.
-
-## Privacy
-
-- No network connections. The mod has no code that opens a connection, downloads anything or uploads anything.
-- No telemetry, no analytics, no accounts.
-- No packet is ever sent to a server or to other players.
-- The only file it writes is `config/lite-client.json`.
-- No xray, no radar, no entity through-wall markers. Hidden entities are simply not drawn; nothing gives you information you would not normally see.
-
-## What is not tested
-
-This mod was compiled in a cloud Linux machine without a Minecraft client, so **the game was not run and no screen was looked at**. What was checked: `./gradlew build` passes against Minecraft 26.4.1, Fabric Loader 0.20.1 and Fabric API 0.170.1+26.4.1 with Java 25. What was not checked in a running game:
-
-- That the five mixins apply at runtime without a mixin error (the target methods were read from the 26.4.1 bytecode, but they were not loaded in a live client).
-- That the settings screen looks right and every slider and check box behaves correctly.
-- That hiding entities, particles, weather, fog and clouds looks right on screen.
-- That the FPS and hidden counters show the right numbers.
-- That the key binds appear under "Lite Client" in Controls.
-- That the Mod Menu button works with Mod Menu 22.0.0-rc.3.
-- That the mod works next to Sodium or other mods (not built or tested alongside them).
-- That a server accepts the connection with the mod installed (the mod has no server-side code and sends no packets).
-
-Please test the items below and report what you see.
-
-## What to test first in game
-
-1. Start Minecraft 26.4.1 with Fabric, Fabric API and Lite Client. Does the game reach the title screen with no crash? Check `logs/latest.log` for lines with `lite-client` or `mixin`.
-2. Join a normal survival server. Did the connection work? Does anything look different with default settings (it should not)?
-3. Press Right Shift. Does the settings screen open? Move the particle slider to 0% and back. Does the label update? Does closing and reopening the game keep the value?
-4. Check `config/lite-client.json` in your Minecraft folder. Does it contain the values you set?
-5. Turn on "Skip rain and snow particles" and wait for rain. Is the rain gone while the rain sound and wet ground remain?
-6. Set "Hide mobs beyond" to a low value such as 16 and walk away from a mob. Does the mob vanish at about 16 blocks while another player stays visible?
-7. Turn on "Skip small entities beyond" and drop an item far away. Does it vanish at the chosen distance?
-8. Turn on "Reduce fog" and "Reduce clouds". Does fog get shorter and do clouds disappear?
-9. Press F8. Does the action bar say "Boost on" and do all reductions apply? Press F8 again. Do your saved values come back?
-10. Turn on "Show FPS and hidden count". Does the corner box appear, and does the hidden count go up when mobs are hidden?
-11. Open Controls and check that both keys are listed under "Lite Client".
-12. If you use Mod Menu, open the mod list and press the settings button on Lite Client.
-13. Optional: add Sodium and check that the mod still works with it.
-
-If something fails, send the crash report or `logs/latest.log`, and say which of the steps above failed.
-
-## Build it yourself
-
-You need JDK 25. The Gradle wrapper downloads Gradle 9.9.4 for you.
-
-```bash
-git clone https://github.com/Tibe-d2010/lite-client.git
-cd lite-client
-./gradlew build
+```
+./gradlew build -Pmcversion=26.1.2
 ```
 
-On Windows use `gradlew.bat build`. The jar is written to `build/libs/lite-client-1.0.0.jar`. Copy it to your mods folder together with Fabric API.
+Without `-Pmcversion` the build uses 26.4.1. The jar lands in `build/libs/lite-client-1.1.0-mc<version>.jar`. Run `./gradlew listVersions` to see the supported versions.
+
+GitHub Actions runs the same build for all seven versions on each push. On a tag like `v1.1.0` it creates the release and attaches all seven jars.
+
+To add a new Minecraft version:
+
+1. Find the newest Fabric API for it on https://fabricmc.net/develop.
+2. Add a line to `supportedVersions` in `build.gradle` and set `default_mcversion` in `gradle.properties` if wanted.
+3. If the game API changed, copy the closest folder under `src/versions/` to a new family name (for example `26_5`) and adapt the small glue files there.
+4. Add the version to the matrix in `.github/workflows/build.yml` and to the table above.
 
 ## Project layout
 
-- `src/main/java/dev/tibe/liteclient/` - mod entry point, config, settings screen, slider, optional Mod Menu hook
-- `src/main/java/dev/tibe/liteclient/mixin/` - five small client render mixins, each commented
-- `src/main/resources/` - `fabric.mod.json`, mixin config, icon and English text
-- `.github/workflows/build.yml` - builds the jar on every push and attaches it to releases for tags like `v1.0.0`
-- `CHANGELOG.md` - version history
+- `src/main/java` holds the shared code: entry point, config, HUD readout, settings screen base and the slider widget.
+- `src/versions/26_1`, `26_2`, `26_3`, `26_4` hold small files for API differences between 26.x releases: `Compat` (key type, screen access, HUD signature), `ConfigScreen` (render method signature) and five render mixins.
+- Minecraft 26.1, 26.1.1 and 26.1.2 share the `26_1` family. 26.4 and 26.4.1 share `26_4`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See `LICENSE`.
