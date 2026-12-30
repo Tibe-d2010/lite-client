@@ -5,6 +5,28 @@ plugins {
 version = project.version
 group = project.maven_group
 
+// Every supported Minecraft version and the newest Fabric API build for it.
+// Check these on https://fabricmc.net/develop
+def supportedVersions = [
+	'26.1'  : [api: '0.145.1+26.1',   family: '26_1'],
+	'26.1.1': [api: '0.145.4+26.1.1', family: '26_1'],
+	'26.1.2': [api: '0.155.5+26.1.2', family: '26_1'],
+	'26.2'  : [api: '0.161.2+26.2',   family: '26_2'],
+	'26.3'  : [api: '0.170.0+26.3',   family: '26_3'],
+	'26.4'  : [api: '0.169.4+26.4',   family: '26_4'],
+	'26.4.1': [api: '0.170.1+26.4.1', family: '26_4'],
+]
+
+def mcversion = (project.findProperty('mcversion') ?: project.default_mcversion).toString()
+def entry = supportedVersions[mcversion]
+if (entry == null) {
+	throw new GradleException("Minecraft ${mcversion} is not supported. Pick one of: ${supportedVersions.keySet().join(', ')}")
+}
+
+ext.minecraft_version = mcversion
+ext.fabric_api_version = entry.api
+ext.version_family = entry.family
+
 base {
 	archivesName = project.archives_base_name
 }
@@ -19,20 +41,40 @@ repositories {
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
 	// Optional at runtime. The mod works without Mod Menu.
 	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	// Fabric API 0.145.x for 26.1 / 26.1.1 has a packaging gap: the game jar
+	// refers to EntityLoadData but the bundled lifecycle module does not ship
+	// that class. Add the next module build only for compiling; nothing extra
+	// goes into the jar and Fabric API 0.145.x is still the runtime dependency.
+	if (version_family == '26_1') {
+		compileOnly "net.fabricmc.fabric-api:fabric-lifecycle-events-v1:4.1.1+df84eb3d4c"
+	}
+}
+
+// Shared code in src/main/java. Small glue files for API differences between
+// Minecraft 26.x releases live in src/versions/<family>/java.
+sourceSets {
+	main {
+		java {
+			srcDir "src/versions/${version_family}/java"
+		}
+	}
 }
 
 processResources {
 	def version = project.version
+	def mcversionValue = mcversion
 	inputs.property "version", version
+	inputs.property "mcversion", mcversionValue
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "mcversion": mcversionValue
 	}
 }
 
@@ -41,17 +83,23 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-	withSourcesJar()
-
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
-	def projectName = project.name
-	inputs.property "projectName", projectName
+	archiveFileName = "lite-client-${project.version}-mc${mcversion}.jar"
 
 	from("LICENSE") {
-		rename { "${it}_$projectName" }
+		rename { "${it}_${project.name}" }
+	}
+}
+
+// Print the supported version table: ./gradlew listVersions
+tasks.register('listVersions') {
+	doLast {
+		supportedVersions.each { k, v ->
+			println "${k}  api=${v.api}  family=${v.family}"
+		}
 	}
 }

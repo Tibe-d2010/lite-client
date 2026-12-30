@@ -181,16 +181,23 @@ public final class LiteClientConfig {
 
 		LiteClientConfig cfg = instance;
 
+		// Plain math on purpose: Entity.distanceToSqr pulled in an API type on
+		// some 26.x versions that is not needed here.
+		double dx = entity.getX() - camX;
+		double dy = entity.getY() - camY;
+		double dz = entity.getZ() - camZ;
+		double distanceSq = dx * dx + dy * dy + dz * dz;
+
 		if (entity instanceof LivingEntity) {
 			int limit = cfg.effectiveMobDistance();
-			if (limit > 0 && entity.distanceToSqr(camX, camY, camZ) > (double) limit * limit) {
+			if (limit > 0 && distanceSq > (double) limit * limit) {
 				return true;
 			}
 		}
 
 		if (entity instanceof ExperienceOrb || entity instanceof ItemEntity) {
 			int limit = cfg.effectiveSmallDistance();
-			if (limit > 0 && entity.distanceToSqr(camX, camY, camZ) > (double) limit * limit) {
+			if (limit > 0 && distanceSq > (double) limit * limit) {
 				return true;
 			}
 		}
