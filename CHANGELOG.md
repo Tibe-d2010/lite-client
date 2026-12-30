@@ -17,8 +17,8 @@ Supported Minecraft versions and jars:
 | 26.4.1 | `lite-client-1.1.0-mc26.4.1.jar` | 0.170.1+26.4.1 |
 
 - Build one version with `./gradlew build -Pmcversion=26.1.2`. Default is 26.4.1.
-- API differences between 26.x releases (key type, screen access, HUD and mixin method signatures) live in small per-family folders under `src/versions/`.
-- The hidden count resets in the HUD element once per frame, so all versions share the same code.
+- API differences between 26.x releases (key type, screen access, HUD signature, mixin method signatures) live in small per-family folders under `src/versions/`.
+- The hidden count now resets in the HUD element once per frame, so all versions share the same code.
 - GitHub Actions builds all seven jars on every push and attaches them to a release tag.
 
 ## 1.0.0 - 2026-12-30
